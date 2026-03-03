@@ -11,7 +11,7 @@ passport.use(
       clientSecret: process.env.GITHUB_CLIENT_SECRET!,
       callbackURL: `${process.env.FRONTEND_URL}/api/auth/github/callback`,
     },
-    async (accessToken, refreshToken, profile, done) => {
+    async (accessToken: string, refreshToken: string, profile: any, done: (error: any, user?: any) => void) => {
       try {
         let user = await prisma.user.findUnique({
           where: { providerId: profile.id },
@@ -45,7 +45,7 @@ passport.use(
       clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
       callbackURL: `${process.env.FRONTEND_URL}/api/auth/google/callback`,
     },
-    async (accessToken, refreshToken, profile, done) => {
+    async (accessToken: string, refreshToken: string, profile: any, done: (error: any, user?: any) => void) => {
       try {
         let user = await prisma.user.findUnique({
           where: { providerId: profile.id },

@@ -7,7 +7,7 @@ export default function Ideas() {
   const { t } = useTranslation();
   const { ideas, loading, fetchIdeas, upvote } = useIdeasStore();
   const [searchTerm, setSearchTerm] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState('all');
+  const [selectedCategory, setSelectedCategory] = useState<string>('all');
 
   useEffect(() => {
     fetchIdeas();
@@ -20,7 +20,7 @@ export default function Ideas() {
     return matchesSearch && matchesCategory;
   });
 
-  const categories = ['all', ...new Set(ideas.map((idea) => idea.category).filter(Boolean))];
+  const categories = ['all', ...new Set(ideas.map((idea) => idea.category).filter((c): c is string => !!c))];
 
   if (loading) {
     return (

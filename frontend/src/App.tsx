@@ -9,7 +9,7 @@ import SubmitIdea from './pages/SubmitIdea';
 import AuthCallback from './pages/AuthCallback';
 
 function App() {
-  const { i18n } = useTranslation();
+  useTranslation();
 
   return (
     <BrowserRouter>

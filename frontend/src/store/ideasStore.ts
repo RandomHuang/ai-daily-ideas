@@ -23,7 +23,7 @@ interface IdeasState {
   upvote: (id: string) => Promise<void>;
 }
 
-export const useIdeasStore = create<IdeasState>((set, get) => ({
+export const useIdeasStore = create<IdeasState>((set) => ({
   ideas: [],
   loading: false,
   error: null,
